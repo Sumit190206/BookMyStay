@@ -1,0 +1,68 @@
+<% layout("/layout/boilerplate") -%>
+<div class="row mt-3 mb-3 box">
+    <div class="col-8 offset-2 ">
+
+        <br><BR>
+    
+    
+   <form method="post" action="/listings"class="needs-validation" novalidate>
+    <h3>Create A New Listing</h3>
+    <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input id="title" name="listing[title]" 
+        placeholder="Add A Title" type="text"
+         class="form-control" required>
+    </div>
+
+    <div  class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="listing[description]"  
+        class="form-control"  required>
+        </textarea>
+         <div class="invalid-feedback">Plese enter short description
+    </div>
+    </div>
+
+    <div class="mb-3">
+         <label for="image" class="form-label">Image Link</label>
+         <input name="listing[image.url]" type="text" class="form-control">
+            <div class="invalid-feedback">Plese Enter Valide Image URL
+    </div>
+    </div>
+
+
+    <div class="row">
+
+         <div class="mb-3 col-md-4">
+         <label for="price" class="form-label">Price</label>
+         <input name="listing[price]" 
+          placeholder="1200" class="form-control" required >
+           <div class="invalid-feedback">Plese enter the price.
+    </div>
+         </div>
+
+        <div  class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input name="listing[country]" 
+            type="text" placeholder="INDIA"
+             class="form-control" required>
+              <div class="invalid-feedback">Plese enter country
+    </div>
+        </div>    
+
+    </div>
+  
+   <div  class="mb-3">
+         <label for="location" class="form-label">Location</label>
+         <input name="listing[location]"
+          type="text" placeholder="Mumbai,Pune,Dehli"
+        class="form-control" required>
+         <div class="invalid-feedback">Plese enter the location.
+    </div>
+   </div>
+    <br><br>
+    <button class="btn btn-dark  add-btn">Add</button>
+   <BR><BR>
+   </form>
+    </div>
+</div>
