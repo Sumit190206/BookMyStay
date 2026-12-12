@@ -6,13 +6,17 @@ const mongoose = require("mongoose");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
-const listings = require("./routes/listing.js");
-const review = require("./routes/reviews.js");
 const session = require("express-session");
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/User.js");
+
+const listingsRouter = require("./routes/listing.js");
+const reviewRouter = require("./routes/reviews.js");
+const userRouter = require("./routes/user.js");
+
+
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
@@ -44,7 +48,7 @@ const sessionOption = {
 };
 app.use(session(sessionOption));
 app.use(flash());
-
+// Authentication 
 app.use(passport.initialize());
 app.use(passport.session());
 passport.use(new LocalStrategy(User.authenticate()));
@@ -58,8 +62,24 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use("/listings", listings);
-app.use("/listings/:id/reviews", review);
+app.get("/demouser" , async (req,res)=>{
+     let fakeUser = new User({
+        email:"sumitpatil@gmail.com",
+        username : "FakeUser",
+     })
+
+     let newUser = await User.register(fakeUser , "12345");
+     res.send(newUser);
+})
+
+
+
+app.use("/listings", listingsRouter);
+app.use("/listings/:id/reviews", reviewRouter);
+app.use("/" , userRouter);
+
+
+
 app.all("/{*splat}", (req, res, next) => {
   next(new ExpressError(404, "Page not found!!"));
 });
