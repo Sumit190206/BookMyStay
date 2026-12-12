@@ -1,0 +1,24 @@
+<% if (success && success.length > 0) { %>
+    <div class="alert alert-success alert-dismissible fade show py-2 px-3 small" 
+         role="alert" 
+         style="min-width:100px; margin: 10px auto;">
+        <%= success %>
+    </div>
+<% } %>
+
+<% if (error && error.length > 0) { %>
+    <div class="alert alert-danger  alert-dismissible fade show py-2 px-3 small" 
+         role="alert" 
+         style="min-width:100px; margin: 10px auto;">
+        <%= error %>
+    </div>
+<% } %>
+
+<script>
+    setTimeout(() => {
+        let alert = document.querySelector(".alert");
+        if (alert) {
+            alert.remove();
+        }
+    }, 4000);
+</script>

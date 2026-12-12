@@ -9,13 +9,16 @@ const listingSchema = new Schema({
     },
     description : String,
     
-    image: {
-        filename: String,
-        url: {
-            type: String,
-            default: "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?auto=format&fit=crop&w=800&q=60"
-        }
+   image: {
+    filename: {
+        type: String,
+        default: "listingimage"
     },
+    url: {
+        type: String,
+        default: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1175&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    }
+},  
     price : Number,
     location : String,
     country : String,

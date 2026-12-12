@@ -8,6 +8,8 @@ const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 const listings = require("./routes/listing.js");
 const review = require("./routes/reviews.js");
+const session = require("express-session");
+const flash = require("connect-flash");
 
 
 app.use(express.urlencoded({ extended: true }));
@@ -27,14 +29,27 @@ main().then((res)=>{
 }).catch(err=>{
     console.log(err);
 })
+const sessionOption = {
+    secret:"mysupersecretcode",
+    resave:false,
+    saveUninitialized:true,
+    cookie:{
+        expirs:Date.now() + 7*24*60*60*1000,
+        maxAge:7*24*60*60*1000,
+        httpOnly:true,
+    }
+};
+app.use(session(sessionOption));
+app.use(flash());
 
-
-
-
+app.use((req,res,next)=>{
+    res.locals.success = req.flash("success");
+     res.locals.error = req.flash("error");
+    next();
+})
 
 app.use("/listings",listings);
 app.use("/listings/:id/reviews",review);
-
 app.all("/{*splat}" , (req,res,next)=>{
     next(new ExpressError(404,"Page not found!!"));
 })

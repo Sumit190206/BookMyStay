@@ -5,7 +5,7 @@ const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const {listingSchema, reviewSchema} = require("../Schema.js");
 
-
+const flash = require("connect-flash");
 
 const validateListing = (req,res,next)=>{
     let {error}= listingSchema.validate(req.body);
@@ -34,7 +34,7 @@ router.post("/",
     wrapAsync( async(req,res,next) =>{
       const newlisting = new Listing(req.body.listing);
         await newlisting.save();
-        console.log(newlisting);
+        req.flash("success","New Listting Created !!");
         res.redirect("/listings");
   
 }));
@@ -42,6 +42,10 @@ router.post("/",
 router.get("/:id",wrapAsync( async(req,res,next)=>{
     let { id } = req.params;
     const listing = await Listing.findById(id).populate("reviews");
+    if(!listing){
+         req.flash("error","Listing you requested is not exist");
+         return res.redirect("/listings");
+    }
     res.render("./listings/show.ejs" , {listing});
     
 }));
@@ -52,7 +56,10 @@ router.get("/:id",wrapAsync( async(req,res,next)=>{
 router.get("/:id/edit",wrapAsync( async(req,res,next) =>{
     let{id} = req.params;
     const listing = await Listing.findById(id);
-    
+     if(!listing){
+         req.flash("error","Listing you request to edited is not exist");
+         return res.redirect("/listings");
+    }
     res.render("listings/edit.ejs", {listing});
 
 }));
@@ -63,12 +70,14 @@ router.put("/:id",
     wrapAsync( async(req,res,next) =>{
         let {id} = req.params;
         await Listing.findByIdAndUpdate(id,{...req.body.listing});
+           req.flash("success"," Listting Updated !!");
         res.redirect(`/listings/${id}`);
 }));
 // DELETE ROUTE 
 router.delete("/:id" ,wrapAsync( async(req,res,next) =>{
     let {id} = req.params;
     await Listing.findByIdAndDelete(id);
+     req.flash("success","Listing is Deleted !! ");
     res.redirect("/listings");
 }));
 
