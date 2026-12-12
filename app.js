@@ -62,15 +62,15 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get("/demouser" , async (req,res)=>{
-     let fakeUser = new User({
-        email:"sumitpatil@gmail.com",
-        username : "FakeUser",
-     })
-
-     let newUser = await User.register(fakeUser , "12345");
-     res.send(newUser);
-})
+// app.get("/demouser" , async (req,res)=>{
+//      let fakeUser = new User({
+//         email:"sumitpatil@gmail.com",
+//         username : "FakeUser",
+//      })
+//      await User.register(fakeUser , "12345");
+    
+//      res.send(newUser);
+// })
 
 
 
@@ -86,7 +86,7 @@ app.all("/{*splat}", (req, res, next) => {
 
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something Went Worng" } = err;
-  res.status(statusCode).render("error.ejs", { message });
+  res.status(statusCode).render("listings/error.ejs", { message });
 });
 app.listen(port, () => {
   console.log("app working");
