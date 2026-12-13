@@ -7,13 +7,11 @@
             <div class="card listing-card col-6  offset-3 show-card">
                 <img src="<%=listing.image.url%>" class="card-img-top show-img" alt="...">
                 <div class="card-body">
-                    <p class="card-text">
-                        <i> <%= listing.description %></i><br>
-                        &#8377; <%= listing.price.toLocaleString("en-IN") %>&nbsp; &nbsp;<%= listing.location %>
-                        <br>
+                    <p class="card-text">Owned by <i><%= listing.owner.username %></i></p>
+                        <p class="card-text"> <%= listing.description %></p>
+                        <p class="card-text"> &#8377; <%= listing.price.toLocaleString("en-IN") %>&nbsp; &nbsp;<%= listing.location %></p>
+                        <p class="card-text"> 
                         <%= listing.country%>
-
-                        <br>
                     </p>
                 </div>
             </div>
