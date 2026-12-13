@@ -34,6 +34,7 @@ router.post("/",
     validateListing,
     wrapAsync( async(req,res,next) =>{
       const newlisting = new Listing(req.body.listing);
+        newlisting.owner = req.user._id;
         await newlisting.save();
         req.flash("success","New Listting Created !!");
         res.redirect("/listings");
