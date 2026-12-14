@@ -1,3 +1,9 @@
+const Listing = require("./models/listing.js");
+const ExpressError = require("./utils/ExpressError.js");
+const {listingSchema, reviewSchema} = require("./Schema.js");
+
+
+
 module.exports.isLoggedIn = (req,res,next)=>{
      if(!req.isAuthenticated()){
         req.session.redirectUrl = req.originalUrl;
@@ -11,4 +17,25 @@ module.exports.savedRedirectUrl = (req, res, next) => {
         res.locals.redirectUrl = req.session.redirectUrl;
     }
     next();
+};
+
+module.exports.isOwner = async (req,res,next)=>{
+    let {id} = req.params;
+        const listing = await Listing.findById(id);
+        if(!listing.owner._id.equals(res.locals.currUser._id)){
+            req.flash("Error" , "You are not the owner of this listing");
+            return res.redirect(`/listings/${id}`);
+        }
+        next();
+}
+
+module.exports.validateListing = (req,res,next)=>{
+    let {error}= listingSchema.validate(req.body);
+        if(error){
+            let errMsg = error.details.map((el) => el.message).join(",");
+            throw new ExpressError(400 ,errMsg);
+        }
+        else{
+            next();
+        }
 };

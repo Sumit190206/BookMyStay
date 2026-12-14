@@ -2,21 +2,11 @@ const express = require("express");
 const router = express.Router();
 const Listing = require("../models/listing.js");
 const wrapAsync = require("../utils/wrapAsync.js");
-const ExpressError = require("../utils/ExpressError.js");
-const {listingSchema, reviewSchema} = require("../Schema.js");
-const {isLoggedIn}= require("../middleware.js");
+
+const {isLoggedIn, isOwner,validateListing }= require("../middleware.js");
 const flash = require("connect-flash");
 
-const validateListing = (req,res,next)=>{
-    let {error}= listingSchema.validate(req.body);
-        if(error){
-            let errMsg = error.details.map((el) => el.message).join(",");
-            throw new ExpressError(400 ,errMsg);
-        }
-        else{
-            next();
-        }
-};
+
 // INDEX ROUTE 
 router.get("/" ,wrapAsync( async(req,res,next) =>{
      let alllisting = await Listing.find({});
@@ -43,7 +33,12 @@ router.post("/",
 // Specific Info 
 router.get("/:id",wrapAsync( async(req,res,next)=>{
     let { id } = req.params;
-    const listing = await Listing.findById(id).populate("reviews").populate("owner");
+    const listing = await Listing.findById(id).populate({
+            path: "reviews",
+            populate: {
+                path: "createdBy"
+            }
+        }).populate("owner");
     if(!listing){
          req.flash("error","Listing you requested is not exist");
          return res.redirect("/listings");
@@ -55,7 +50,7 @@ router.get("/:id",wrapAsync( async(req,res,next)=>{
 
 
 // EDIT A listing 
-router.get("/:id/edit",isLoggedIn,wrapAsync( async(req,res,next) =>{
+router.get("/:id/edit",isLoggedIn,isOwner,wrapAsync( async(req,res,next) =>{
     let{id} = req.params;
     const listing = await Listing.findById(id);
      if(!listing){
@@ -68,7 +63,7 @@ router.get("/:id/edit",isLoggedIn,wrapAsync( async(req,res,next) =>{
 
 // UPDATE LISTING ROUTE
 router.put("/:id",
-    validateListing ,
+    validateListing ,isOwner,
     wrapAsync( async(req,res,next) =>{
         let {id} = req.params;
         await Listing.findByIdAndUpdate(id,{...req.body.listing});
@@ -76,7 +71,7 @@ router.put("/:id",
         res.redirect(`/listings/${id}`);
 }));
 // DELETE ROUTE 
-router.delete("/:id" ,isLoggedIn,wrapAsync( async(req,res,next) =>{
+router.delete("/:id" ,isLoggedIn,isOwner,wrapAsync( async(req,res,next) =>{
     let {id} = req.params;
     await Listing.findByIdAndDelete(id);
      req.flash("success","Listing is Deleted !! ");
