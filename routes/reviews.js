@@ -5,7 +5,7 @@ const Review = require("../models/review.js");
 const Listing = require("../models/listing.js");
 const ExpressError = require("../utils/ExpressError.js");
 const {listingSchema, reviewSchema} = require("../Schema.js");
-const { isLoggedIn } = require("../middleware.js");
+const { isLoggedIn, isreviewAuthor } = require("../middleware.js");
 
 
 
@@ -29,8 +29,10 @@ router.post("/" ,isLoggedIn,validateReview, wrapAsync(async(req,res)=>{
      req.flash("success","Review Added !! ");
     res.redirect(`/listings/${listing._id}`);
 }));
+
+
 // Delete review rout
-router.delete("/:reviewId" ,isLoggedIn, wrapAsync(async(req,res) =>{
+router.delete("/:reviewId" ,isLoggedIn,isreviewAuthor, wrapAsync(async(req,res) =>{
     let {id,reviewId} = req.params;
     await Listing.findByIdAndUpdate(id,{$pull:{reviews:reviewId}});
     await Review.findByIdAndDelete(reviewId);
