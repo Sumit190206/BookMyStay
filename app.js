@@ -16,7 +16,6 @@ const listingsRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/reviews.js");
 const userRouter = require("./routes/user.js");
 
-
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
@@ -48,7 +47,7 @@ const sessionOption = {
 };
 app.use(session(sessionOption));
 app.use(flash());
-// Authentication 
+// Authentication
 app.use(passport.initialize());
 app.use(passport.session());
 passport.use(new LocalStrategy(User.authenticate()));
@@ -60,27 +59,14 @@ app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
   res.locals.currUser = req.user;
-  
+
   next();
 });
-
-// app.get("/demouser" , async (req,res)=>{
-//      let fakeUser = new User({
-//         email:"sumitpatil@gmail.com",
-//         username : "FakeUser",
-//      })
-//      await User.register(fakeUser , "12345");
-    
-//      res.send(newUser);
-// })
-
 
 
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewRouter);
-app.use("/" , userRouter);
-
-
+app.use("/", userRouter);
 
 app.all("/{*splat}", (req, res, next) => {
   next(new ExpressError(404, "Page not found!!"));
