@@ -1,0 +1,1 @@
+StayNest is a full-stack property listing platform inspired by Airbnb. It allows users to explore available properties, create and manage their own listings, and share reviews and ratings. The platform provides user authentication and property management functionality.
